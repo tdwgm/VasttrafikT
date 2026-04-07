@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>VästtrafikT</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cookie&family=Roboto+Mono:wght@400&display=swap" rel="stylesheet">
+
+    <!-- Telegram WebApp Script -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/variables.css?v=11">
+    <link rel="stylesheet" href="css/base.css?v=11">
+    <link rel="stylesheet" href="css/components.css?v=11">
+    <link rel="stylesheet" href="css/views.css?v=11">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header id="app-header" class="header">
+            <h1 id="view-title">VästtrafikT</h1>
+            <p class="header-subtitle">Den inofficiella Västtrafik Telegram appen</p>
+        </header>
+
+        <!-- Main Content Area -->
+        <main id="main-content" class="content">
+            <!-- Dynamic View Injected Here -->
+            <div id="loading" class="center-content">
+                <div class="spinner"></div>
+            </div>
+        </main>
+
+        <!-- Tab Bar (Navigation) -->
+        <nav id="tab-bar" class="tab-bar">
+            <a href="#/search" class="tab-link active" data-view="search">
+                <span class="icon">🔍</span>
+                <span class="label">Sök</span>
+            </a>
+            <a href="#/journey" class="tab-link" data-view="journey">
+                <span class="icon">🗺️</span>
+                <span class="label">Resa</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="js/app.js?v=11"></script>
+</body>
+
+</html>

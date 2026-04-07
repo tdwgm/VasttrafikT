@@ -1,0 +1,32 @@
+services:
+  vtt-bot:
+    build: .
+    container_name: vtt-bot
+    restart: unless-stopped
+    environment:
+      - TZ=Europe/Stockholm
+      - BOT_TOKEN=${BOT_TOKEN}
+      - VASTTRAFIK_CLIENT_ID=${VASTTRAFIK_CLIENT_ID}
+      - VASTTRAFIK_CLIENT_SECRET=${VASTTRAFIK_CLIENT_SECRET}
+      - MINI_APP_URL=${MINI_APP_URL:-https://vtt.tdwg.fi}
+      - API_PORT=8080
+    expose:
+      - 8080
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.vtt-secured.rule=Host(`vtt.tdwg.fi`)"
+      - "traefik.http.routers.vtt-secured.entrypoints=web-secured"
+      - "traefik.http.routers.vtt-secured.tls.certresolver=mytlschallenge"
+      - "traefik.http.services.vtt.loadbalancer.server.port=8080"
+    # For standalone deployment without Traefik, replace the labels block above
+    # with a direct port mapping: ports: ["8080:8080"]
+    # and replace the networks section below with a simple default network.
+    networks:
+      - proxy
+      - backend
+
+networks:
+  proxy:
+    external: true
+  backend:
+    external: true
